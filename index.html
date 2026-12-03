@@ -113,6 +113,7 @@ html:not([data-tema="light"]) #map .leaflet-tile-pane{filter:grayscale(85%) inve
   </div>
   </div>
   <div class="seg"><button id="btnListe" class="on">📋 Liste</button><button id="btnHarita">🗺️ Harita</button></div>
+  <div id="sarjNot" class="durum" style="display:none;margin:0 2px 10px;font-size:12.5px">ℹ️ AC/DC ve kW bilgileri operatör ve konum eşleştirmesiyle derlenmiştir, tahmini olabilir. Yola çıkmadan operatörün uygulamasından teyit et.</div>
   <div id="liste"></div>
   <div id="harita"><div id="map"></div></div>
 </div>
@@ -204,6 +205,7 @@ function temizle(){$('kAra').value='';$('kIl').value='';ilceDoldur();S.markalar.
 $('temizleBtn').onclick=temizle;
 $('filtreBtn').onclick=()=>{const k=$('filtreKutu');k.style.display=k.style.display==='none'?'':'none'};
 function chipYaz(){
+  $('sarjNot').style.display=S.tur==='yakit'?'none':'';
   const n=S.markalar.size+[1,2,4,8,16,32].filter(b=>S.oz&b).length+(S.cap!==15?1:0)+(S.tur!=='yakit'?1:0)+(S.ag>=0?1:0);
   $('filtreBtn').textContent='⚙️ Filtreler'+(n?' ('+n+' aktif)':'')+' · '+(S.cap>=9999?'Tümü':S.cap+' km');
   $('markaChips').innerHTML='<button data-b="-1" class="'+(S.markalar.size?'':'on')+'">Hepsi</button>'+BR.slice(0,FN).map((b,i)=>`<button data-b="${i}" class="${S.markalar.has(i)?'on':''}"><span class="dot" style="background:${b[1]}"></span>${b[0]}</button>`).join('');
