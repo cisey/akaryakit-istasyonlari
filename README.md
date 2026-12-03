@@ -1,6 +1,6 @@
 # ⛽ Yakıt & Şarj Radarı
 
-Türkiye'deki akaryakıt ve şarj istasyonlarını konumuna göre listeleyen, tek sayfalık bir web uygulaması. Yolda giderken "bana en yakın istasyon hangisi, hangisi önümde, yolumda şarj noktası var mı?" sorularının cevabını verir.
+Türkiye'deki **16.997 akaryakıt ve elektrikli araç şarj istasyonunu** (**8.461 akaryakıt**, **8.536 şarj noktası**) canlı konumuna, gidiş yönüne ve güzergâhına göre listeleyen tek sayfalık web uygulaması. Yolda giderken "bana en yakın istasyon hangisi, hangisi önümde, yolumda hızlı şarj veya LPG var mı?" sorularının cevabını verir.
 
 **Canlı site:** https://cisey.github.io/akaryakit-istasyonlari/
 
@@ -9,22 +9,22 @@ Türkiye'deki akaryakıt ve şarj istasyonlarını konumuna göre listeleyen, te
 - **Canlı konum takibi:** Konumun sürekli izlenir, liste ilerledikçe kendini günceller.
 - **📍 Yakın:** İstasyonları mesafeye göre, en yakından başlayarak sıralar.
 - **🧭 Önümde:** Gittiğin yönü algılar, sadece önünde kalan istasyonları gösterir. Yön, yaklaşık 30 metre ilerleyince bulunur.
-- **🛣️ Güzergâh (yol üstü radar):** Nereye gideceğini yaz, yolun ±1/2/3 km'sindeki istasyonları sırayla ve "kaç km ileride" bilgisiyle listeler. Yolun sağında mı solunda mı olduğunu da yazar. Marka veya özellik seçersen (örneğin sadece LPG), o özelliğin 60 km'den uzun süre bulunmadığı yerleri ⚠️ ile uyarır. Konum açıksa geçtiğin istasyonlar listeden düşer.
+- **🛣️ Güzergâh (yol üstü radar):** Nereye gideceğini yaz, yolun ±1/2/3 km'sindeki istasyonları sırayla ve "kaç km ileride" bilgisiyle listeler. Yolun sağında mı solunda mı olduğunu da yazar. Marka veya özellik seçersen (örneğin sadece LPG veya DC hızlı şarj), o özelliğin 60 km'den uzun süre bulunmadığı yerleri ⚠️ ile uyarır. Konum açıksa geçtiğin istasyonlar listeden düşer.
 - **🔍 Keşfet:** Konumdan bağımsız arama. İl ve ilçe seç, istasyon adı/il/ilçe/marka yaz; marka ve özellik filtreleriyle birlikte çalışır. Seçime uyan LPG / şarj / market / yıkama sayısını gösterir. Harita görünümü istasyonları kümeleyerek (yakınlaştırdıkça açılır) tüm Türkiye'yi gösterir.
 - **Yön oku:** Her istasyonun yanındaki ok, istasyonun sana göre nerede kaldığını gösterir (önünde, sağında, solunda, arkanda).
 - **Tahmini varış:** Hızın 10 km/s'in üzerindeyse istasyona kaç dakikada varacağını yazar.
 - **Yol tarifi:** Tek dokunuşla Google Haritalar'da navigasyon başlatır.
-- **⚡ Şarj istasyonları:** Akaryakıt istasyonlarının yanında 170 şarj ağının (ZES, Eşarj, Trugo, WAT, Voltrun…) yaklaşık 8.500 şarj noktası da var. Filtrelerdeki "⛽ Akaryakıt / ⚡ Şarj istasyonları / Hepsi" seçimiyle hangisini görmek istediğini seçersin (varsayılan akaryakıt). Şarj seçilince "şarj ağı" listesinden tek bir ağı süzebilirsin. Veride varsa DC / AC, kW bilgisi ve ağın ücret sayfasına bağlantı görünür. Şarj seçiliyken filtrelerde **DC hızlı** ve **AC** çipleri çıkar. Bu bilgi şu an sadece yaklaşık 350 noktada bulunduğu için, bu filtreleri açınca bilgisi olmayan noktalar listeden düşer. Seçtiğin şarj ağı bir sonraki açılışta hatırlanır. Güzergâh modunda da çalışır: örneğin "Ankara'ya kadar şarj yok" uyarısı alırsın.
-- **Filtreler:** Marka, LPG, ⚡ şarj, 🛒 market, 🚿 yıkama ve mesafe (2 km'den "Tümü"ne). Seçimlerin sonraki açılışta hatırlanır.
+- **⚡ Şarj istasyonları:** Akaryakıt istasyonlarının yanında 170 şarj ağının (ZES, Eşarj, Trugo, WAT, Voltrun…) **8.536 şarj noktası** da yer alır. Filtrelerdeki "⛽ Akaryakıt / ⚡ Şarj istasyonları / Hepsi" seçimiyle hangisini görmek istediğini seçersin (varsayılan akaryakıt; şarj verisi yalnızca ihtiyaç duyulduğunda lazy-load ile indirilir). Şarj noktalarının **6.864'ünde (%80+)** **DC hızlı (3.875)** / **AC (3.804)** soket tipi, **5.392'sinde** kW güç bilgisi ve varsa ağın ücret sayfasına bağlantı görünür. Seçtiğin şarj ağı bir sonraki açılışta hatırlanır.
+- **Filtreler:** Marka, LPG, ⚡ şarj, 🛒 market, 🚿 yıkama, DC hızlı, AC ve mesafe (2 km'den "Tümü"ne). Seçimlerin sonraki açılışta hatırlanır.
 - **Harita görünümü:** İstasyonları marka renkleriyle haritada gösterir. Haritadan bir nokta seçerek o bölgenin çevresine de bakabilirsin.
-- **Çevrimdışı çalışır ve ana ekrana eklenir (PWA):** Bir kez internetle açtıktan sonra istasyon listesi telefonda saklanır. İnternet çekmeyen yerde de konumuna en yakın istasyonlar listelenir. Sayfanın üstündeki "📲 Ana ekrana ekle" düğmesiyle uygulama gibi kurulur.
+- **Çevrimdışı çalışır ve ana ekrana eklenir (PWA):** Açılışta yalnızca aktif türün verisi indirilir ve önbelleğe alınır; şarj listesini açtığında veya uygulamayı kurduğunda o da telefonda saklanır. İnternet çekmeyen yerde de konumuna en yakın istasyonlar listelenir. Sayfanın üstündeki "📲 Ana ekrana ekle" düğmesiyle uygulama gibi kurulur.
 - **Açık / koyu tema.**
 
 ## Kapsanan markalar
 
 Akaryakıt: Opet, Petrol Ofisi, Shell, TotalEnergies, Aytemiz, Alpet, Sunpet, M Oil, TPPD, Kadoil — **8.461 istasyon**.
 
-Şarj: 170 şarj ağı (ZES, Eşarj, Trugo, WAT, Voltrun, Sharz.net, Astor ve diğerleri) — **8.536 şarj noktası**.
+Şarj: 170 şarj ağı (ZES, Eşarj, Trugo, WAT, Voltrun, Sharz.net, Astor ve diğerleri) — **8.536 şarj noktası** (**Toplam 16.997 istasyon**).
 
 ## Nasıl kullanılır?
 
@@ -41,26 +41,29 @@ Konum izni vermek istemezsen **"🗺️ Haritadan Nokta Seç"** ile haritada bir
 
 | Dosya | Açıklama |
 |---|---|
-| `index.html` | Uygulamanın kendisi. Açılışta `tum_istasyonlar_birlesik.json` dosyasını okur. |
-| `sw.js`, `manifest.webmanifest`, `icon-*.png` | Çevrimdışı çalışma ve ana ekrana ekleme için gerekli dosyalar. |
-| `tum_istasyonlar_birlesik.json` | Akaryakıt ve şarj istasyonlarının tek dosyada birleşik listesi (tür, marka/ağ, isim, il, ilçe, koordinat, LPG / şarj / market / yıkama / DC / AC bilgisi, varsa ücret bağlantısı). |
-| `istasyonlar.json` | Eski, yalnızca akaryakıt içeren liste. Artık kullanılmıyor, silinebilir. |
+| `index.html` | Uygulamanın kendisi. Açılışta varsayılan olarak yalnızca `istasyonlar_yakit.json` dosyasını okur; şarj seçildiğinde `istasyonlar_sarj.json` dosyasını isteğe bağlı (lazy-load) yükler. |
+| `istasyonlar_yakit.json` | 8.461 akaryakıt istasyonunun listesi (~1,1 MB ham / ~211 KB gzip). |
+| `istasyonlar_sarj.json` | 170 ağdaki 8.536 elektrikli şarj noktasının listesi; DC/AC, kW ve tarife bağlantısı içerir (~1,6 MB ham / ~249 KB gzip). |
+| `sw.js`, `manifest.webmanifest`, `icon-*.png` | Çevrimdışı çalışma ve ana ekrana ekleme için gerekli PWA dosyaları. |
+| `hakkinda.html` | Uygulama içi açıklama sayfası. |
+| `temizle_ilce.py` | İl/ilçe adlarını resmi listeye göre normalize eden, boş il/ilçeleri en yakın istasyonlardan tamamlayan ve tekrar/hatalı kayıtları temizleyen veri hazırlama betiği. |
+| `LICENSE` | MIT açık kaynak lisansı. |
 
 ## Gizlilik
 
-Konum bilgin yalnızca kendi tarayıcında işlenir, hiçbir sunucuya gönderilmez ve kaydedilmez. Tarayıcıda sadece tema, seçili marka ve mesafe tercihin saklanır.
+Konum bilgin yalnızca kendi tarayıcında işlenir, hiçbir sunucuya gönderilmez ve kaydedilmez. Tarayıcıda sadece tema, seçili marka/ağ ve mesafe tercihin saklanır.
 
 ## Bilinen sınırlar
 
-- **Şarj verisi eksik olabilir.** Şarj noktalarının bir kısmında güç (kW) ve soket tipi bilinmiyor. Aynı yerdeki tekrar kayıtlar teke indirildi, hatalı koordinatlı kayıtlar silindi.
-- **Fiyat bilgisi yok.** Veride akaryakıt fiyatı bulunmadığı için sıralama sadece konuma göre yapılır.
-- **Veri sabittir.** Yeni açılan veya kapanan istasyonlar otomatik yansımaz. Veriyi güncellemek için sadece `tum_istasyonlar_birlesik.json` dosyasını değiştirmen yeterli, `index.html`'e dokunmak gerekmez.
+- **Şarj verisi kısmen eksik olabilir.** Şarj noktalarının ~%80'inde DC/AC soket tipi ve ~%63'ünde güç (kW) bilgisi mevcuttur; kalan kayıtlarda bu alanlar kaynak veride yer almamaktadır.
+- **Fiyat bilgisi yok.** Veride anlık akaryakıt/şarj birim fiyatı bulunmadığı için sıralama konuma göre yapılır (şarj istasyonlarında operatör tarife sayfasına bağlantı verilir).
+- **Veri sabittir.** Yeni açılan veya kapanan istasyonlar otomatik yansımaz. Veriyi güncellemek için `istasyonlar_yakit.json` veya `istasyonlar_sarj.json` dosyasını değiştirmen yeterli, `index.html`'e dokunmak gerekmez.
 - **Çalışma saatleri yok.** İstasyonun açık olup olmadığı bilinmez.
 - **Çevrimdışıyken harita karoları gelmez.** Liste çalışır, harita görünümünde zemin görüntüsü olmaz (nokta ve istasyonlar yine de görünür).
-- **Güzergâh için internet gerekir.** Yol çizgisi OSRM, yer arama OpenStreetMap Nominatim servisinden alınır. İkisi de ücretsiz ve kişisel kullanıma uygundur, ama çok yoğun kullanımda sınır koyabilirler.
+- **Güzergâh için internet gerekir.** Yol çizgisi OSRM, yer arama OpenStreetMap Nominatim servisinden alınır.
 - **İlk açılış internet ister.** Liste telefona ilk açılışta indirilir.
 - Konum özelliği sadece güvenli bağlantıda (`https`) çalışır; GitHub Pages bunu sağlar.
 
-## Teknik not
+## Teknik not ve Lisans
 
-Tek dosyalık, bağımlılıksız bir HTML/JavaScript uygulamasıdır. Harita için [Leaflet](https://leafletjs.com/) ve [OpenStreetMap](https://www.openstreetmap.org/) kullanılır. Mesafeler kuş uçuşu (haversine) hesaplanır, yani gerçek yol mesafesinden kısa çıkabilir.
+Tek dosyalık, bağımlılıksız bir HTML/JavaScript uygulamasıdır. Harita için [Leaflet](https://leafletjs.com/) ve [OpenStreetMap](https://www.openstreetmap.org/) kullanılır. Mesafeler kuş uçuşu (haversine) hesaplanır. Proje [MIT Lisansı](LICENSE) ile lisanslanmıştır.

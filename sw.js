@@ -1,6 +1,6 @@
-// Yakınımdaki Akaryakıt — çevrimdışı önbellek
-const V='akaryakit-v5';
-const KABUK=['./','index.html','hakkinda.html','tum_istasyonlar_birlesik.json','manifest.webmanifest','icon-192.png','icon-512.png'];
+// Yakıt & Şarj Radarı — çevrimdışı önbellek
+const V='akaryakit-v6';
+const KABUK=['./','index.html','hakkinda.html','istasyonlar_yakit.json','manifest.webmanifest','icon-192.png','icon-512.png'];
 const DIS=['https://unpkg.com/leaflet@1.9.4/dist/leaflet.js','https://unpkg.com/leaflet@1.9.4/dist/leaflet.css','https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js','https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css','https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css'];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(V).then(c=>Promise.all([c.addAll(KABUK),...DIS.map(u=>c.add(u).catch(()=>{}))])).then(()=>self.skipWaiting()));
@@ -8,7 +8,7 @@ self.addEventListener('install',e=>{
 self.addEventListener('activate',e=>{
   e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()));
 });
-// Önce önbellekten hızlıca ver, arkadan güncelle (veri değişince bir sonraki açılışta yeni hali gelir)
+// Önce önbellekten hızlıca ver, arkadan güncelle (istasyonlar_sarj.json ilk seçildiğinde otomatik önbelleğe alınır)
 self.addEventListener('fetch',e=>{
   const r=e.request;if(r.method!=='GET')return;
   const u=new URL(r.url);
